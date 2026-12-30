@@ -41,6 +41,27 @@ Ice Scream Lab is an interactive web application where users can log in and shar
 
 ---
 
+## Run the frontend
+Needs Node.js 20.19 or newer.
+
+```bash
+npm install --prefix frontend
+npm run dev --prefix frontend
+```
+
+The site runs on its own, without the backend. Votes, notes, handles and new batches are saved in the visitor's browser (`localStorage`), so each visitor only sees their own.
+
+| Folder in `frontend/src` | What is in it |
+|---|---|
+| `data/flavors.js` | Starting flavors, shelves, bases and pantry items |
+| `pages/` | Archive, flavor details, mix and edit form, maker pages and My lab, log in, not found |
+| `components/` | Header, cards, Chaos Board, scoop drawings, taste chart, dare machine, animations |
+| `lib/` | Scoring, search, sorting, taste blending, validation and browser storage |
+
+Check it with `npm test`, `npm run lint` and `npm run build` inside `frontend`.
+
+---
+
 ## Why This Project?  
 1. **Creativity & Uniqueness**  
    - Combines technical skills with a creative concept to make a fun, engaging application.  

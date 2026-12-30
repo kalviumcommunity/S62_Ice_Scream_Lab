@@ -1,3 +1,105 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  html {
+    @apply bg-cream text-ink antialiased;
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    @apply font-sans text-[0.95rem] leading-relaxed;
+  }
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-rust;
+  }
+  .on-dark :focus-visible {
+    @apply outline-cream;
+  }
+  ::selection {
+    @apply bg-lime text-ink;
+  }
+}
+
+@layer components {
+  .page {
+    @apply mx-auto w-full max-w-page px-4 sm:px-6;
+  }
+  .panel {
+    @apply rounded-2xl border border-line bg-white;
+  }
+  .display {
+    @apply font-display font-normal leading-[1.12];
+    text-wrap: balance;
+  }
+  .meta {
+    @apply font-mono text-xs text-cocoa;
+  }
+
+  .btn {
+    @apply inline-flex min-h-[2.5rem] items-center justify-center gap-2 whitespace-nowrap rounded-full px-5 py-2
+      text-sm font-semibold transition duration-150 active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply bg-rust text-white hover:bg-rust-dark;
+  }
+  .btn-secondary {
+    @apply border border-line bg-white text-ink hover:border-rust hover:text-rust;
+  }
+
+  .chip {
+    @apply inline-flex min-h-[2rem] items-center gap-2 whitespace-nowrap rounded-full border border-line bg-white px-3.5 py-1
+      text-[0.82rem] font-semibold transition-colors hover:border-rust disabled:opacity-45 disabled:hover:border-line;
+  }
+  .chip-on {
+    @apply border-rust bg-rust text-white;
+  }
+
+  .label {
+    @apply mb-1.5 block font-semibold;
+  }
+  .input {
+    @apply w-full rounded-xl border border-line bg-white px-4 py-2.5 text-base text-ink transition-colors placeholder:text-[#8a736b]
+      hover:border-[#cfaea2] focus:border-rust focus:outline-none focus:ring-2 focus:ring-rust/20;
+  }
+  .input[aria-invalid='true'] {
+    @apply border-rose-ink;
+  }
+  .link {
+    @apply font-semibold text-rust underline decoration-rust/30 underline-offset-4 hover:decoration-rust;
+  }
+}
+
+/* The thumb gives a small nod when a vote lands. */
+@keyframes nod {
+  40% { transform: translateY(-3px) rotate(-10deg); }
+}
+[aria-pressed='true'] > .nod {
+  animation: nod 0.3s ease-out;
+}
+
+/* Two copies of the list side by side, moved by exactly one copy. */
+.ticker {
+  @apply -mx-4 flex overflow-hidden sm:-mx-6;
+}
+.ticker > ul {
+  animation: drift 60s linear infinite;
+}
+.ticker:hover > ul, .ticker:focus-within > ul, .ticker[data-paused='true'] > ul {
+  animation-play-state: paused;
+}
+@keyframes drift {
+  to { transform: translateX(-100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  .ticker { overflow-x: auto; }
+  .ticker > ul { animation: none; }
+  .ticker-copy, .ticker-toggle { display: none; }
+}
